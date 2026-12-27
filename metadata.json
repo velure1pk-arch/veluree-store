@@ -1,0 +1,6 @@
+{
+  "name": "Veluree",
+  "description": "Contemporary carry and accessories storefront offering watches, wallets, eyewear, caps, card holders, travel bags, and laptop bags with verified customer reviews and Cash on Delivery checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

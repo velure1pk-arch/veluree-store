@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile containing contact email and display name.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Publicly readable catalog item managed exclusively by the Veluree admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Watches", "Wallets", "Card Holders", "Eyewear", "Caps", "Travel Bags", "Laptop Bags", "Accessories"] },
+        "priceCents": { "type": "integer" },
+        "tagline": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "material": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "dimensions": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "stockStatus": { "type": "string", "enum": ["In Stock", "Limited Run", "Out of Stock"] },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "image": { "type": "string", "minLength": 0, "maxLength": 350000 },
+        "imagePosition": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "imageScale": { "type": "number" },
+        "baseRating": { "type": "number" },
+        "baseReviewCount": { "type": "integer" },
+        "variants": { "type": "array" },
+        "specs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "category",
+        "priceCents",
+        "tagline",
+        "description",
+        "material",
+        "dimensions",
+        "stockStatus",
+        "featured",
+        "active",
+        "image",
+        "imagePosition",
+        "imageScale",
+        "baseRating",
+        "baseReviewCount",
+        "variants",
+        "specs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShippingSettings": {
+      "title": "ShippingSettings",
+      "description": "Global storefront delivery charges and free-shipping threshold configured by admin.",
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string", "enum": ["PKR", "USD"] },
+        "standardFeeCents": { "type": "integer" },
+        "freeShippingThresholdCents": { "type": "integer" },
+        "expressEnabled": { "type": "boolean" },
+        "expressFeeCents": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "currency",
+        "standardFeeCents",
+        "freeShippingThresholdCents",
+        "expressEnabled",
+        "expressFeeCents",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public, non-PII customer product review linked to a catalog product slug.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rating": { "type": "integer" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "verifiedPurchase": { "type": "boolean" },
+        "orderId": { "type": "string", "minLength": 0, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId", "productName", "userId", "authorName",
+        "rating", "title", "comment", "verifiedPurchase",
+        "orderId", "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer checkout order record containing shipping details, tracking number, and COD payment metadata.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 10, "maxLength": 30, "pattern": "^VLR[E]?-[0-9]{4}-[A-Z0-9]{4,8}$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["confirmed", "packed", "shipped", "delivered", "cancelled"] },
+        "trackingNumber": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "shippingFullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shippingEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "shippingPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "shippingCity": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shippingPostalCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "shippingCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "deliveryMethod": { "type": "string", "enum": ["standard", "express"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "card"] },
+        "cardBrand": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "cardLast4": { "type": "string", "minLength": 0, "maxLength": 4, "pattern": "^([0-9]{4})?$" },
+        "promoCode": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "subtotalCents": { "type": "integer" },
+        "discountCents": { "type": "integer" },
+        "shippingCents": { "type": "integer" },
+        "taxCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "itemCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber", "userId", "status", "trackingNumber",
+        "shippingFullName", "shippingEmail", "shippingPhone",
+        "shippingAddress", "shippingCity", "shippingPostalCode", "shippingCountry",
+        "deliveryMethod", "paymentMethod", "cardBrand", "cardLast4", "promoCode",
+        "subtotalCents", "discountCents", "shippingCents", "taxCents", "totalCents",
+        "itemCount", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable line item belonging to a customer order subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 3, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "variant": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "unitPriceCents": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "lineTotalCents": { "type": "integer" }
+      },
+      "required": ["productId", "productName", "category", "variant", "unitPriceCents", "quantity", "lineTotalCents"]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Real-time alert delivered exclusively to the Veluree admin on new or cancelled orders.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 10, "maxLength": 30 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "eventType": { "type": "string", "enum": ["new_order", "order_cancelled"] },
+        "totalCents": { "type": "integer" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderNumber", "userId", "customerName", "eventType", "totalCents", "message", "read", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Real-time order status alert delivered privately to the owning shopper.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 10, "maxLength": 30 },
+        "status": { "type": "string", "enum": ["confirmed", "packed", "shipped", "delivered", "cancelled"] },
+        "trackingNumber": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "orderNumber", "status", "trackingNumber", "message", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile storing display name and email."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog managed exclusively by admin email velure1.pk@gmail.com."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ShippingSettings" },
+      "description": "Publicly readable shipping fee configuration doc (/settings/shipping) editable only by admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Publicly readable, non-PII product reviews authored by authenticated users; deletable by author or admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders readable by owning shopper or admin; status updates restricted to admin (or owner cancel while confirmed)."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Immutable order line items gated by parent order ownership or admin."
+    },
+    "/adminNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AdminNotification" },
+      "description": "Real-time order event alerts readable and updatable only by admin."
+    },
+    "/userNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Real-time order status change alerts readable and updatable only by the owning shopper."
+    }
+  }
+}
