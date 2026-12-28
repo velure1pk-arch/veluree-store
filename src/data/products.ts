@@ -13,12 +13,6 @@ export const CATEGORIES: ('All' | ProductCategory)[] = [
   'Laptop Bags',
   'Accessories',
 ];
-
-      'Classic grey dial',
-      'Durable stainless steel strap',
-      'Everyday standard copy build',
-  },
-];
 export const PRODUCTS: Product[] = [
   // ================= WATCHES =================
   {
