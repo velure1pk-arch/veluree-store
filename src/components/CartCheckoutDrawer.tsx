@@ -190,13 +190,6 @@ export function CartCheckoutDrawer({
 
   const handleCompleteOrder = async () => {
     setError(null);
-    if (!user) {
-      setError(
-        'Please sign in with Google to save your Veluree order securely and receive tracking updates.'
-      );
-      return;
-    }
-
     setPlacing(true);
     try {
       const orderId = generateSafeId('ord');
