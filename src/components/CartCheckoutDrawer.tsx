@@ -832,7 +832,7 @@ export function CartCheckoutDrawer({
               <button
                 type="button"
                 onClick={() => void handleCompleteOrder()}
-                disabled={placing || !user}
+                disabled={placing}
                 className="w-full py-3 bg-[var(--color-ink)] text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50 cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 {placing
