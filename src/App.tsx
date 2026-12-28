@@ -1539,6 +1539,65 @@ export default function App() {
             <span>Use code {PROMO_CODE} at checkout for 10% off your first order.</span>
           </div>
         </div>
+     {/* Visit Our Store Section */}
+<section id="visit-store" className="py-16 px-4 max-w-6xl mx-auto">
+  <div className="text-center mb-10">
+    <h2 className="text-3xl font-bold tracking-tight mb-2">Visit Our Physical Store</h2>
+    <p className="text-gray-500">
+      Trusted physical store — feel free to visit us in person for genuine quality & service.
+    </p>
+  </div>
+
+  {/* 4 Photos Gallery */}
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+    <div className="overflow-hidden rounded-xl shadow-md">
+      <img
+        src="/shop-front-1.jpeg"
+        alt="Veluree Store Front View 1"
+        className="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+    <div className="overflow-hidden rounded-xl shadow-md">
+      <img
+        src="/shop-front-2.jpeg"
+        alt="Veluree Store Front View 2"
+        className="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+    <div className="overflow-hidden rounded-xl shadow-md">
+      <img
+        src="/shop-interior-1.jpeg"
+        alt="Veluree Store Interior 1"
+        className="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+    <div className="overflow-hidden rounded-xl shadow-md">
+      <img
+        src="/shop-interior-2.jpeg"
+        alt="Veluree Store Interior 2"
+        className="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+  </div>
+
+  {/* Store Info & Google Maps Button */}
+  <div className="bg-zinc-900 text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+    <div className="space-y-2 text-center md:text-left">
+      <h3 className="text-xl font-semibold">Veluree Store — Dinga</h3>
+      <p className="text-gray-300">📍 Qenchi Morr, Dinga, District Gujrat.</p>
+      <p className="text-gray-300">🕒 Timings: 09:00 AM - 09:00 PM</p>
+    </div>
+
+    <a
+      href="https://maps.app.goo.gl/eozg1Ri1H7NELCgA7"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-white text-black font-semibold px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors whitespace-nowrap"
+    >
+      Get Directions →
+    </a>
+  </div>
+</section>
       </footer>
 
       {bagNotice && (
