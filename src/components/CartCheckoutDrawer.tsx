@@ -631,24 +631,6 @@ export function CartCheckoutDrawer({
 
           {step === 'payment' && (
             <div className="space-y-6">
-              {!user && (
-                <div className="p-4 bg-[var(--color-surface)] border border-[var(--color-hairline)] space-y-3">
-                  <p className="text-sm font-medium text-[var(--color-ink)]">
-                    Sign in to place your Veluree order
-                  </p>
-                  <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
-                    Your receipt, delivery notifications, and tracking updates are secured privately to your verified Google account.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => void signInWithGoogle()}
-                    disabled={authLoading}
-                    className="w-full py-2.5 px-4 bg-[var(--color-ink)] text-white text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    {authLoading ? 'Signing in...' : 'Continue with Google'}
-                  </button>
-                </div>
-              )}
 
               <div className="space-y-3">
                 <span className="block text-xs font-semibold text-[var(--color-ink)]">
