@@ -44,3 +44,4 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+export const EDITORIAL_TESTIMONIALS: any[] = [];
