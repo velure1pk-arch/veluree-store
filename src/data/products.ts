@@ -43,5 +43,4 @@ export const PRODUCTS: Product[] = [
       '1-Year Warranty (First-Copy Watches Only)',
     ],
   },
-  {
 ];
