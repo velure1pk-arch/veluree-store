@@ -26,7 +26,7 @@ export const PRODUCTS: Product[] = [
     dimensions: 'Standard Fit',
     stockStatus: 'In Stock',
     featured: true,
-    image: '/watch-1.jpg',
+    image: '/watch-1.jpeg',
     imagePosition: 'center center',
     baseRating: 0,
     baseReviewCount: 0,
