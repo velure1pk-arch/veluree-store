@@ -13,35 +13,32 @@ export const CATEGORIES: ('All' | ProductCategory)[] = [
   'Laptop Bags',
   'Accessories',
 ];
-
 export const PRODUCTS: Product[] = [
   {
-    id: 'meridian-chrono-40',
-    name: 'Meridian Chronograph 40',
+    id: 'rolex-oyster-perpetual-grey',
+    name: 'Rolex Oyster Perpetual (Standard Copy)',
     category: 'Watches',
-    priceCents: 1850000,
-    tagline: 'Brushed 316L steel chronograph with slate dial and sapphire crystal.',
+    priceCents: 250000,
+    tagline: 'Classic grey dial with a durable stainless steel strap.',
     description:
-      'Engineered for quiet precision, the Meridian Chronograph 40 pairs a matte slate sunray dial with dual recessed subdials, applied silver baton indices, and a stitched leather strap equipped with quick-release spring bars.',
-    material: '316L Stainless Steel & Leather Strap',
-    dimensions: '40 mm case · 10.8 mm thickness · 20 mm lug width',
+      'Timeless everyday elegance featuring a sleek grey dial paired with a solid stainless steel strap. Crafted for daily wear with a clean, understated finish.',
+    material: 'Stainless Steel Strap',
+    dimensions: 'Standard Fit',
     stockStatus: 'In Stock',
     featured: true,
-    image: '/src/assets/images/product_watch_chronograph_1798355587071.jpg',
+    image: '/watch-1.jpg',
     imagePosition: 'center center',
     baseRating: 0,
     baseReviewCount: 0,
     variants: [
-      { name: 'Slate / Black Strap', swatchHex: '#2C2F33' },
-      { name: 'Slate / Espresso Strap', swatchHex: '#4A3628' },
-      { name: 'Brushed Steel Link', swatchHex: '#9FA4AA' },
+      { name: 'Grey Dial / Stainless Steel', swatchHex: '#7A7F85' },
     ],
     specs: [
-      'Domed sapphire crystal with anti-reflective coating',
-      '5 ATM water resistance for daily wear',
-      'Japanese meca-quartz chronograph movement',
-      '1-Year Warranty (First-Copy Watches Only)',
+      'Classic grey dial',
+      'Durable stainless steel strap',
+      'Everyday standard copy build',
     ],
   },
 ];
+
 export const EDITORIAL_TESTIMONIALS: any[] = [];
