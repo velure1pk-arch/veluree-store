@@ -17,7 +17,6 @@ export const CATEGORIES: ('All' | ProductCategory)[] = [
       'Classic grey dial',
       'Durable stainless steel strap',
       'Everyday standard copy build',
-    ],
   },
 ];
 export const PRODUCTS: Product[] = [
