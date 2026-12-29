@@ -10,6 +10,7 @@ interface OrdersPanelProps {
   loading: boolean;
   error: string | null;
   onCancelOrder: (order: OrderRecord) => Promise<void>;
+  onDeliverOrder?: (order: OrderRecord) => Promise<void>;
 }
 
 const STATUS_LABELS: Record<OrderRecord['status'], string> = {
@@ -26,10 +27,22 @@ export function OrdersPanel({
   loading,
   error,
   onCancelOrder,
+  onDeliverOrder,
 }: OrdersPanelProps) {
   const { user, signInWithGoogle, logOut, authLoading } = useFirebase();
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+const [deliveringId, setDeliveringId] = useState<string | null>(null);
+  const isAdmin = user?.email?.toLowerCase() === 'velure1.pk@gmail.com';
 
+  const handleDeliver = async (order: OrderRecord) => {
+    if (!onDeliverOrder) return;
+    setDeliveringId(order.id);
+    try {
+      await onDeliverOrder(order);
+    } finally {
+      setDeliveringId(null);
+    }
+  };
   const handleCancel = async (order: OrderRecord) => {
     setCancellingId(order.id);
     try {
@@ -141,6 +154,20 @@ export function OrdersPanel({
                       {cancellingId === order.id ? 'Cancelling...' : 'Cancel order'}
                     </button>
                   )}
+                  {isAdmin &&
+                      order.status !== 'delivered' &&
+                      order.status !== 'cancelled' && (
+                        <button
+                          type="button"
+                          onClick={() => void handleDeliver(order)}
+                          disabled={deliveringId === order.id}
+                          className="text-xs text-emerald-700 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+                        >
+                          {deliveringId === order.id
+                            ? 'Updating...'
+                            : 'Mark as Delivered'}
+                        </button>
+                      )}
                 </div>
               </div>
 
