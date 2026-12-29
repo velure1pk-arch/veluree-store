@@ -752,7 +752,23 @@ export default function App() {
       handleFirestoreError(error, OperationType.WRITE, orderPath);
     }
   };
-
+const handleDeliverOrder = async (order: OrderRecord) => {
+    if (!user) return;
+    const isAdmin =
+      getAuth().currentUser?.email?.toLowerCase() === 'velure1.pk@gmail.com';
+    if (!isAdmin) return;
+    try {
+      await updateDoc(doc(db, 'orders', order.id), {
+        status: 'delivered',
+        updatedAt: serverTimestamp(),
+      });
+      setOrders((prev) =>
+        prev.map((o) => (o.id === order.id ? { ...o, status: 'delivered' } : o))
+      );
+    } catch (error) {
+   handleFirestoreError(error, OperationType.WRITE, 'orders/' + order.id);
+    }
+  };
   const handleCancelOrder = async (order: OrderRecord) => {
     if (!user) return;
     const orderPath = `orders/${order.id}`;
@@ -1422,6 +1438,7 @@ export default function App() {
             loading={ordersLoading}
             error={ordersError}
             onCancelOrder={handleCancelOrder}
+            onDeliverOrder={handleDeliverOrder}
           />
         </section>
         </>
