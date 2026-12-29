@@ -636,7 +636,6 @@ export default function App() {
     totalCents: number;
     items: CartItem[];
   }): Promise<OrderRecord> => {
-    if (!user) throw new Error('Authentication required');
     const orderPath = `orders/${payload.orderId}`;
     const itemCount = payload.items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -644,7 +643,7 @@ export default function App() {
       const batch = writeBatch(db);
       batch.set(doc(db, 'orders', payload.orderId), {
         orderNumber: payload.orderNumber,
-        userId: user.uid,
+        userId: user?.uid || 'guest',
         status: 'confirmed',
         trackingNumber: '',
         shippingFullName: payload.shippingFullName,
