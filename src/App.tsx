@@ -698,7 +698,7 @@ export default function App() {
       batch.set(doc(db, 'adminNotifications', notifId), {
         orderId: payload.orderId,
         orderNumber: payload.orderNumber,
-        userId: user.uid,
+       userId: user?.uid || 'guest',
         customerName: payload.shippingFullName,
         eventType: 'new_order',
         totalCents: payload.totalCents,
@@ -715,7 +715,7 @@ export default function App() {
       const createdRecord: OrderRecord = {
         id: payload.orderId,
         orderNumber: payload.orderNumber,
-        userId: user.uid,
+        userId: user?.uid || 'guest',
         status: 'confirmed',
         trackingNumber: '',
         shippingFullName: payload.shippingFullName,
@@ -761,7 +761,7 @@ export default function App() {
       batch.set(doc(db, 'adminNotifications', notifId), {
         orderId: order.id,
         orderNumber: order.orderNumber,
-        userId: user.uid,
+       userId: user?.uid || 'guest',
         customerName: order.shippingFullName,
         eventType: 'order_cancelled',
         totalCents: order.totalCents,
