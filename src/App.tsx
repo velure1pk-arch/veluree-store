@@ -1,3 +1,4 @@
+import { getAuth } from 'firebase/auth';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   collection,
@@ -396,7 +397,7 @@ export default function App() {
     const ordersPath = 'orders';
     try {
       const isAdmin =
-        auth.currentUser?.email?.toLowerCase() === 'velure1.pk@gmail.com';
+        getAuth().currentUser?.email?.toLowerCase() === 'velure1.pk@gmail.com';
       const q = isAdmin
         ? query(collection(db, ordersPath), limit(100))
         : query(
