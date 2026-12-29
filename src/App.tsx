@@ -395,11 +395,15 @@ export default function App() {
     setOrdersError(null);
     const ordersPath = 'orders';
     try {
-      const q = query(
-        collection(db, ordersPath),
-        where('userId', '==', userId),
-        limit(30)
-      );
+      const isAdmin =
+        auth.currentUser?.email?.toLowerCase() === 'velure1.pk@gmail.com';
+      const q = isAdmin
+        ? query(collection(db, ordersPath), limit(100))
+        : query(
+            collection(db, ordersPath),
+            where('userId', '==', userId),
+            limit(30)
+          );
       const snap = await getDocs(q);
       const fetched: OrderRecord[] = await Promise.all(
         snap.docs.map(async (d) => {
