@@ -277,7 +277,10 @@ export default function App() {
           specs: Array.isArray(data.specs) ? data.specs : [],
         };
       });
-      setCatalogProducts(list);
+      setCatalogProducts([
+  ...list,
+  ...DEFAULT_PRODUCTS.filter((oldItem) => !list.some((newItem) => newItem.id === oldItem.id)),
+]);
     } catch {
       setCatalogProducts(DEFAULT_PRODUCTS);
     } finally {
