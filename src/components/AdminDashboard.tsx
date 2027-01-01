@@ -495,6 +495,8 @@ export function AdminDashboard({
       .slice(0, VALIDATION_LIMITS.trackingNumber.max);
     setSavingOrderId(order.id);
     try {
+      openWhatsAppForOrder(order, draft.status, cleanTracking);
+
       const batch = writeBatch(db);
       batch.update(doc(db, 'orders', order.id), {
         status: draft.status,
@@ -522,8 +524,7 @@ export function AdminDashboard({
       });
 
       await batch.commit();
-      openWhatsAppForOrder(order, draft.status, cleanTracking);
-
+      
       setOrders((prev) =>
         prev.map((o) =>
           o.id === order.id
