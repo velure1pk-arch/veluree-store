@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Truck } from 'lucide-react';
+import { Truck, MessageCircle } from 'lucide-react';
 import { CurrencyCode, OrderRecord } from '../types/store';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { formatCurrency, formatShortDate } from '../lib/validation';
@@ -21,6 +21,32 @@ const STATUS_LABELS: Record<OrderRecord['status'], string> = {
   cancelled: 'Cancelled',
 };
 
+function getWhatsAppNotifyUrl(order: OrderRecord): string | null {
+  const rawPhone = (order.shippingPhone || '').replace(/\D/g, '');
+  if (!rawPhone) return null;
+
+  let phone = rawPhone;
+  if (phone.startsWith('0')) {
+    phone = '92' + phone.slice(1);
+  } else if (phone.startsWith('3') && phone.length === 10) {
+    phone = '92' + phone;
+  }
+
+  const statusText = STATUS_LABELS[order.status] || order.status;
+  const trackingLine = order.trackingNumber
+    ? \nTracking Number: ${order.trackingNumber}
+    : '';
+
+  const message =
+    Assalam-o-Alaikum ${order.shippingFullName}!\n +
+    Aap ke Veluree order *${order.orderNumber}* ka status update ho gaya hai: *${statusText}* +
+    ${trackingLine}\n\n +
+    Kisi bhi sawal ke liye isi chat par reply karein.\n +
+    Shukriya — Veluree (We Value Our Customers);
+
+  return https://wa.me/${phone}?text=${encodeURIComponent(message)};
+}
+
 export function OrdersPanel({
   orders,
   currency,
@@ -31,7 +57,7 @@ export function OrdersPanel({
 }: OrdersPanelProps) {
   const { user, signInWithGoogle, logOut, authLoading } = useFirebase();
   const [cancellingId, setCancellingId] = useState<string | null>(null);
-const [deliveringId, setDeliveringId] = useState<string | null>(null);
+  const [deliveringId, setDeliveringId] = useState<string | null>(null);
   const isAdmin = user?.email?.toLowerCase() === 'velure1.pk@gmail.com';
 
   const handleDeliver = async (order: OrderRecord) => {
@@ -43,6 +69,7 @@ const [deliveringId, setDeliveringId] = useState<string | null>(null);
       setDeliveringId(null);
     }
   };
+
   const handleCancel = async (order: OrderRecord) => {
     setCancellingId(order.id);
     try {
@@ -113,132 +140,146 @@ const [deliveringId, setDeliveringId] = useState<string | null>(null);
         </div>
       ) : (
         <div className="divide-y divide-[var(--color-hairline)] border-t border-b border-[var(--color-hairline)]">
-          {orders.map((order) => (
-            <article key={order.id} className="py-7 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-ink-subtle)]">
-                    <span className="font-mono font-medium text-[var(--color-ink)]">
-                      {order.orderNumber}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{formatShortDate(order.createdAt)}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-medium text-[var(--color-ink)]">
-                      {STATUS_LABELS[order.status] || order.status}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[var(--color-ink-muted)]">
-                    Shipping to {order.shippingFullName}, {order.shippingCity},{' '}
-                    {order.shippingCountry}
-                  </p>
-                  {order.trackingNumber && (
-                    <p className="inline-flex items-center gap-1.5 text-xs text-[var(--color-bronze)] font-mono pt-0.5">
-                      <Truck size={13} />
-                      Tracking: {order.trackingNumber}
+          {orders.map((order) => {
+            const waUrl = isAdmin ? getWhatsAppNotifyUrl(order) : null;
+            return (
+              <article key={order.id} className="py-7 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-ink-subtle)]">
+                      <span className="font-mono font-medium text-[var(--color-ink)]">
+                        {order.orderNumber}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatShortDate(order.createdAt)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-medium text-[var(--color-ink)]">
+                        {STATUS_LABELS[order.status] || order.status}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[var(--color-ink-muted)]">
+                      Shipping to {order.shippingFullName}, {order.shippingCity},{' '}
+                      {order.shippingCountry}
                     </p>
-                  )}
-                </div>
+                    {order.trackingNumber && (
+                      <p className="inline-flex items-center gap-1.5 text-xs text-[var(--color-bronze)] font-mono pt-0.5">
+                        <Truck size={13} />
+                        Tracking: {order.trackingNumber}
+                      </p>
+                    )}
+                  </div>
 
-                <div className="flex items-center gap-4">
-                  <span className="text-base font-semibold text-[var(--color-ink)] tabular-nums">
-                    {formatCurrency(order.totalCents, currency)}
-                  </span>
-                  {order.status === 'confirmed' && (
-                    <button
-                      type="button"
-                      onClick={() => void handleCancel(order)}
-                      disabled={cancellingId === order.id}
-                      className="text-xs text-[var(--color-ink-subtle)] hover:text-[#9B2C2C] underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      {cancellingId === order.id ? 'Cancelling...' : 'Cancel order'}
-                    </button>
-                  )}
-                  {isAdmin &&
+                  <div className="flex flex-wrap items-center gap-4">
+                    <span className="text-base font-semibold text-[var(--color-ink)] tabular-nums">
+                      {formatCurrency(order.totalCents, currency)}
+                    </span>
+                    {order.status === 'confirmed' && (
+                      <button
+                        type="button"
+                        onClick={() => void handleCancel(order)}
+                        disabled={cancellingId === order.id}
+                        className="text-xs text-[var(--color-ink-subtle)] hover:text-[#9B2C2C] underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {cancellingId === order.id ? 'Cancelling...' : 'Cancel order'}
+                      </button>
+                    )}
+                    {isAdmin &&
                       order.status !== 'delivered' &&
                       order.status !== 'cancelled' && (
                         <button
                           type="button"
                           onClick={() => void handleDeliver(order)}
                           disabled={deliveringId === order.id}
-                          className="text-xs text-emerald-700 hover:text-emerald-900 underline underline-offset-4 transition-colors"
+                          className="text-xs text-emerald-700 hover:text-emerald-900 underline underline-offset-4 transition-colors cursor-pointer whitespace-nowrap"
                         >
                           {deliveringId === order.id
                             ? 'Updating...'
                             : 'Mark as Delivered'}
                         </button>
                       )}
-                </div>
-              </div>
-
-              <div className="bg-[var(--color-surface)] p-4 space-y-2 text-sm">
-                {order.items && order.items.length > 0 && (
-                  <div className="space-y-1.5 pb-2 border-b border-[var(--color-hairline)]">
-                    {order.items.map((item) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between gap-4 text-xs"
+                    {isAdmin && waUrl && (
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#25D366] text-white text-xs font-medium hover:opacity-90 transition-opacity whitespace-nowrap"
                       >
-                        <span className="text-[var(--color-ink)]">
-                          {item.productName}{' '}
-                          <span className="text-[var(--color-ink-subtle)]">
-                            ({item.variant}) × {item.quantity}
-                          </span>
-                        </span>
-                        <span className="tabular-nums text-[var(--color-ink-muted)]">
-                          {formatCurrency(item.lineTotalCents, currency)}
-                        </span>
-                      </div>
-                    ))}
+                        <MessageCircle size={13} />
+                        Notify on WhatsApp
+                      </a>
+                    )}
                   </div>
-                )}
+                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[var(--color-ink-muted)] pt-1">
-                  <span>
-                    Subtotal:{' '}
-                    <span className="tabular-nums text-[var(--color-ink)]">
-                      {formatCurrency(order.subtotalCents, currency)}
-                    </span>
-                  </span>
-                  <span className="sm:text-right">
-                    Delivery Fee:{' '}
-                    <span className="tabular-nums font-medium text-[var(--color-ink)]">
-                      {order.shippingCents === 0
-                        ? 'FREE'
-                        : formatCurrency(order.shippingCents, currency)}
-                    </span>
-                  </span>
-                  {order.discountCents > 0 && (
-                    <span className="text-[#2B593F]">
-                      Promo ({order.promoCode || 'VELUREE10'}): −
-                      {formatCurrency(order.discountCents, currency)}
-                    </span>
+                <div className="bg-[var(--color-surface)] p-4 space-y-2 text-sm">
+                  {order.items && order.items.length > 0 && (
+                    <div className="space-y-1.5 pb-2 border-b border-[var(--color-hairline)]">
+                      {order.items.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between gap-4 text-xs"
+                        >
+                          <span className="text-[var(--color-ink)]">
+                            {item.productName}{' '}
+                            <span className="text-[var(--color-ink-subtle)]">
+                              ({item.variant}) × {item.quantity}
+                            </span>
+                          </span>
+                          <span className="tabular-nums text-[var(--color-ink-muted)]">
+                            {formatCurrency(item.lineTotalCents, currency)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   )}
-                  <span>
-                    Payment:{' '}
-                    {order.paymentMethod === 'cod'
-                      ? 'Cash on Delivery (COD)'
-                      : `${order.cardBrand} ···· ${order.cardLast4}`}
-                  </span>
-                  <span className="sm:text-right">
-                    Method:{' '}
-                    {order.deliveryMethod === 'express'
-                      ? 'Express Courier'
-                      : 'Standard Delivery'}
-                  </span>
-                </div>
 
-                <div className="pt-2 mt-2 border-t border-[var(--color-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
-                  <span className="text-[var(--color-bronze)] font-medium tracking-wide">
-                    Thank you for shopping with Veluree — We Value Our Customers.
-                  </span>
-                  <span className="text-[var(--color-ink-subtle)]">
-                    7-Day Return Policy · 1-Year Warranty (First-Copy Watches Only)
-                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[var(--color-ink-muted)] pt-1">
+                    <span>
+                      Subtotal:{' '}
+                      <span className="tabular-nums text-[var(--color-ink)]">
+                        {formatCurrency(order.subtotalCents, currency)}
+                      </span>
+                    </span>
+                    <span className="sm:text-right">
+                      Delivery Fee:{' '}
+                      <span className="tabular-nums font-medium text-[var(--color-ink)]">
+                        {order.shippingCents === 0
+                          ? 'FREE'
+                          : formatCurrency(order.shippingCents, currency)}
+                      </span>
+                    </span>
+                    {order.discountCents > 0 && (
+                      <span className="text-[#2B593F]">
+                        Promo ({order.promoCode || 'VELUREE10'}): −
+                        {formatCurrency(order.discountCents, currency)}
+                      </span>
+                    )}
+                    <span>
+                      Payment:{' '}
+                      {order.paymentMethod === 'cod'
+                        ? 'Cash on Delivery (COD)'
+                        : ${order.cardBrand} ···· ${order.cardLast4}}
+                    </span>
+                    <span className="sm:text-right">
+                      Method:{' '}
+                      {order.deliveryMethod === 'express'
+                        ? 'Express Courier'
+                        : 'Standard Delivery'}
+                    </span>
+                  </div>
+
+                  <div className="pt-2 mt-2 border-t border-[var(--color-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
+                    <span className="text-[var(--color-bronze)] font-medium tracking-wide">
+                      Thank you for shopping with Veluree — We Value Our Customers.
+                    </span>
+                    <span className="text-[var(--color-ink-subtle)]">
+                      7-Day Return Policy · 1-Year Warranty (First-Copy Watches Only)
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
     </div>
