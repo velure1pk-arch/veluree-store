@@ -178,7 +178,7 @@ export function CartCheckoutDrawer({
       phone: shippingPhone,
       address: shippingAddress,
       city: shippingCity,
-      postalCode: shippingPostalCode,
+      postalCode: shippingPostalCode || '00000',
       country: shippingCountry,
     });
     if (shippingError) {
@@ -526,19 +526,6 @@ export function CartCheckoutDrawer({
                       onChange={(e) => setShippingCity(e.target.value)}
                       maxLength={VALIDATION_LIMITS.shippingCity.max}
                       placeholder="Lahore"
-                      className="w-full px-3 py-2.5 text-sm bg-white border border-[var(--color-hairline)]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-[var(--color-ink-muted)] mb-1.5">
-                      Postal code
-                    </label>
-                    <input
-                      type="text"
-                      value={shippingPostalCode}
-                      onChange={(e) => setShippingPostalCode(e.target.value)}
-                      maxLength={VALIDATION_LIMITS.shippingPostalCode.max}
-                      placeholder="54000"
                       className="w-full px-3 py-2.5 text-sm bg-white border border-[var(--color-hairline)]"
                     />
                   </div>
