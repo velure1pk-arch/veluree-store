@@ -71,6 +71,40 @@ const ORDER_STATUSES: { value: OrderStatus; label: string }[] = [
   { value: 'delivered', label: 'Delivered' },
   { value: 'cancelled', label: 'Cancelled' },
 ];
+function openWhatsAppForOrder(
+  order: OrderRecord,
+  status: OrderStatus,
+  trackingNumber: string
+) {
+  const rawPhone = (order.shippingPhone || '').replace(/\D/g, '');
+  if (!rawPhone) return;
+
+  let phone = rawPhone;
+  if (phone.startsWith('0')) {
+    phone = '92' + phone.slice(1);
+  } else if (phone.startsWith('3') && phone.length === 10) {
+    phone = '92' + phone;
+  }
+
+  const statusLabel =
+    ORDER_STATUSES.find((s) => s.value === status)?.label || status;
+  const trackingPart = trackingNumber.trim()
+    ? ' | Tracking Number: ' + trackingNumber.trim()
+    : '';
+
+  const message =
+    'Assalam-o-Alaikum ' +
+    order.shippingFullName +
+    '! Aap ke Veluree order ' +
+    order.orderNumber +
+    ' ka status update ho gaya hai: ' +
+    statusLabel +
+    trackingPart +
+    '. Kisi bhi sawal ke liye isi chat par reply karein. Shukriya — Veluree (We Value Our Customers)';
+
+  const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
 
 const STOCK_STATUSES: StockStatus[] = ['In Stock', 'Limited Run', 'Out of Stock'];
 
@@ -488,6 +522,7 @@ export function AdminDashboard({
       });
 
       await batch.commit();
+      openWhatsAppForOrder(order, draft.status, cleanTracking);
 
       setOrders((prev) =>
         prev.map((o) =>
