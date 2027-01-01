@@ -405,7 +405,7 @@ export default function App() {
         ? query(collection(db, ordersPath), limit(100))
         : query(
             collection(db, ordersPath),
-            where('userId', '==', userId),
+            where('shippingEmail', '==', getAuth().currentUser?.email?.toLowerCase() || ''),
             limit(30)
           );
       const snap = await getDocs(q);
