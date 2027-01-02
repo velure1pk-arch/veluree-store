@@ -258,7 +258,7 @@ export function OrdersPanel({
                       Payment:{' '}
                       {order.paymentMethod === 'cod'
                         ? 'Cash on Delivery (COD)'
-                        : ${order.cardBrand} ···· ${order.cardLast4}}
+                        : order.cardBrand + ' .... ' + order.cardLast4}
                     </span>
                     <span className="sm:text-right">
                       Method:{' '}
