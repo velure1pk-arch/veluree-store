@@ -34,7 +34,7 @@ function getWhatsAppNotifyUrl(order: OrderRecord): string | null {
 
   const statusText = STATUS_LABELS[order.status] || order.status;
   const trackingLine = order.trackingNumber
-    ? \nTracking Number: ${order.trackingNumber}
+  ? '\nTracking Number: ' + order.trackingNumber
     : '';
 
   const message =
