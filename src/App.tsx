@@ -918,6 +918,9 @@ const handleDeliverOrder = async (order: OrderRecord) => {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-ink)]">
       {/* Top Bar Contract: Zone 1 Brand — Zone 2 4 Nav Links — Zone 3 Bag (+ shopper bell when signed in) */}
+      <div className="bg-[var(--color-ink)] text-white text-xs sm:text-sm text-center py-2 px-4">
+        Shop Visit krny k liye ya dekhny k liye Scroll down kr k Website k end par Jayen
+      </div>
       <header className="sticky top-0 z-40 bg-[var(--color-canvas)]/95 backdrop-blur-sm border-b border-[var(--color-hairline)]">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
           <a
@@ -988,6 +991,18 @@ const handleDeliverOrder = async (order: OrderRecord) => {
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <a
+          href="/#orders"
+          onClick={(e) => {
+            if (activeProductId) {
+              e.preventDefault();
+              closeProductRoute('orders');
+            }
+          }}
+          className="md:hidden text-xs font-medium text-[var(--color-ink)] underline underline-offset-4 whitespace-nowrap shrink-0"
+        >
+          Orders
+        </a>
             {user && (
               <ShopperNotificationsBell
                 notifications={userNotifications}
