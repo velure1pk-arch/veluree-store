@@ -1191,7 +1191,20 @@ const handleDeliverOrder = async (order: OrderRecord) => {
             </div>
           </div>
         </section>
-
+{/* Section 5: Private Account & Order History */}
+        <section
+          id="orders"
+          className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-20 border-t border-[var(--color-hairline)]"
+        >
+          <OrdersPanel
+            orders={orders}
+            currency={currency}
+            loading={ordersLoading}
+            error={ordersError}
+            onCancelOrder={handleCancelOrder}
+            onDeliverOrder={handleDeliverOrder}
+          />
+        </section>
         {/* Section 2: Interactive Collection Catalog */}
         <section
           id="collection"
@@ -1445,20 +1458,6 @@ const handleDeliverOrder = async (order: OrderRecord) => {
           />
         </section>
 
-        {/* Section 5: Private Account & Order History */}
-        <section
-          id="orders"
-          className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-20 border-t border-[var(--color-hairline)]"
-        >
-          <OrdersPanel
-            orders={orders}
-            currency={currency}
-            loading={ordersLoading}
-            error={ordersError}
-            onCancelOrder={handleCancelOrder}
-            onDeliverOrder={handleDeliverOrder}
-          />
-        </section>
         </>
         )}
       </main>
