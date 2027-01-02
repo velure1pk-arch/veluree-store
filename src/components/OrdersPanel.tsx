@@ -40,11 +40,11 @@ function getWhatsAppNotifyUrl(order: OrderRecord): string | null {
   const message =
    'Assalam-o-Alaikum ' + order.shippingFullName + '!\n' +
     'Aap ke Veluree order ' + order.orderNumber + ' ka status update ho gaya hai: ' + statusText + '' +
-    ${trackingLine}\n\n +
-    Kisi bhi sawal ke liye isi chat par reply karein.\n +
-    Shukriya — Veluree (We Value Our Customers);
+    trackingLine + '\n\n' +
+    'Kisi bhi sawal ke liye isi chat par reply karein.\n' +
+    'Shukriya - Veluree (We Value Our Customers)';
 
-  return https://wa.me/${phone}?text=${encodeURIComponent(message)};
+  return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
 }
 
 export function OrdersPanel({
